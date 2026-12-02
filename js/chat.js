@@ -1,27 +1,24 @@
 (() => {
   const launcher = document.querySelector('.chat-launcher');
-  const widget = launcher?.dataset.chatWidget;
+  const panel = document.querySelector('#portfolio-chat');
+  const frame = panel.querySelector('iframe');
+  const widget = launcher.dataset.chatWidget;
   if (!widget || !/^[a-z0-9]+\/[a-z0-9]+$/i.test(widget)) return;
 
-  const api = window.Tawk_API = window.Tawk_API || {};
-  api.onBeforeLoad = () => api.hideWidget();
-  api.onLoad = () => {
-    api.hideWidget();
-    launcher.hidden = false;
-  };
-  api.onChatMinimized = () => {
-    api.hideWidget();
-    launcher.hidden = false;
-  };
+  function setOpen(open) {
+    if (open && !frame.hasAttribute('src')) frame.src = 'https://tawk.to/chat/' + widget;
+    panel.hidden = !open;
+    launcher.setAttribute('aria-expanded', String(open));
+    launcher.setAttribute('aria-label', open ? 'Закрыть чат' : 'Открыть чат');
+    launcher.title = launcher.getAttribute('aria-label');
+  }
 
-  launcher.addEventListener('click', () => {
-    api.showWidget();
-    api.maximize();
-    launcher.hidden = true;
+  launcher.hidden = false;
+  launcher.addEventListener('click', () => setOpen(panel.hidden));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      launcher.focus();
+    }
   });
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://embed.tawk.to/' + widget;
-  document.head.append(script);
 })();
