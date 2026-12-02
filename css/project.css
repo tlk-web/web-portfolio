@@ -1,0 +1,11 @@
+.project__body { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.project__surface { border: 1px solid var(--line); background: #1d1b19; border-radius: .75rem; overflow: hidden; }
+.project__body { flex-wrap: wrap; padding: .95rem 1rem; }
+.project__body a { white-space: nowrap; }
+.project__body a:hover { color: var(--accent); text-decoration: underline; }
+
+.project__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -1,0 +1,24 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  min-height: 3.25rem;
+  margin-top: 1.75rem;
+  padding: .8rem clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: 999px;
+  background: #cc9f7a;
+  color: #181715;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-family: inherit;
+  font-weight: 650;
+  text-align: center;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.button span {
+  font-size: 1.3em;
+  line-height: 1;
+}
+.button:hover { background: #dfb592; }
+.button:focus-visible { outline-color: var(--ink); }

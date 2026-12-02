@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Иван — веб-разработчик. Избранные проекты и услуги.">
+  <title>Иван — веб-разработчик</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/contact.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/slider.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__brand" href="#">Иван.</a>
+    <button class="header__toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="header__nav" id="site-nav" aria-label="Разделы сайта"><button type="button" class="header__handle" aria-label="Закрыть меню свайпом или нажатием"></button><a href="#work">Проекты</a><a href="#contact">Контакты</a></nav>
+    <div class="header__backdrop" aria-hidden="true"></div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Веб-разработчик</h1>
+      <div class="hero__art" aria-hidden="true">
+        <img src="assets/hero/www-collage.png" alt="" width="1604" height="980">
+      </div>
+      <a class="button" href="#work">Смотреть проекты <span aria-hidden="true">↘</span></a>
+      <ul class="socials" aria-label="Социальные сети">
+        <li class="socials__item" title="Telegram"><a class="socials__link" href="https://t.me/dev_programm"><img src="assets/icons/telegram-icon.svg" width="25" height="25" alt="Telegram"></a></li>
+        <li class="socials__item" title="GitHub"><img src="assets/icons/github-icon.svg" width="25" height="25" alt="GitHub"></li>
+        <li class="socials__item socials__item--max" title="MAX"><img src="assets/icons/max-icon.svg" width="27" height="27" alt="MAX"></li>
+      </ul>
+    </section>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__heading wrap">
+        <h2 id="work-title">Избранные работы</h2>
+        <div class="work__controls" hidden>
+          <button type="button" aria-label="Предыдущий проект" aria-controls="project-slider" data-step="-1"><svg class="work__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 5-5m-5 5 5 5"/></svg></button>
+          <button type="button" aria-label="Следующий проект" aria-controls="project-slider" data-step="1"><svg class="work__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m0 0-5-5m5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="work__slider" id="project-slider" tabindex="0" role="group" aria-labelledby="work-title">
+        <!-- Скопируй article, чтобы добавить новый проект. -->
+        <article class="project">
+          <div class="project__surface">
+          <div class="project__cover"><img class="project__image" src="assets/projects/dartexpo-1280.webp" srcset="assets/projects/dartexpo-640.webp 640w, assets/projects/dartexpo-1280.webp 1280w" sizes="(max-width: 599px) 76vw, 41vw" width="1887" height="1028" alt="" decoding="async" draggable="false"></div>
+          <div class="project__body"><h3>Dartexpo</h3><a href="https://dartexpo.com/" aria-label="Открыть сайт Dartexpo">На сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__surface">
+          <div class="project__cover"><img class="project__image" src="assets/projects/mio-amore-1280.webp" srcset="assets/projects/mio-amore-640.webp 640w, assets/projects/mio-amore-1280.webp 1280w" sizes="(max-width: 599px) 76vw, 41vw" width="1897" height="1026" alt="" decoding="async" draggable="false"></div>
+          <div class="project__body"><h3>Mio Amore</h3><a href="https://mioamoremi.ru/" aria-label="Открыть сайт Mio Amore">На сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__surface">
+          <div class="project__cover"><img class="project__image" src="assets/projects/baroncelli-1280.webp" srcset="assets/projects/baroncelli-640.webp 640w, assets/projects/baroncelli-1280.webp 1280w" sizes="(max-width: 599px) 76vw, 41vw" width="1894" height="1029" alt="" decoding="async" draggable="false"></div>
+          <div class="project__body"><h3>Baroncelli</h3><a href="https://baroncelli.ru/" aria-label="Открыть сайт Baroncelli">На сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__surface">
+          <div class="project__cover"><img class="project__image" src="assets/projects/git2b-1280.webp" srcset="assets/projects/git2b-640.webp 640w, assets/projects/git2b-1280.webp 1280w" sizes="(max-width: 599px) 76vw, 41vw" width="1901" height="1031" alt="" decoding="async" draggable="false"></div>
+          <div class="project__body"><h3>Git2B</h3><a href="https://git2b.ru/" aria-label="Открыть сайт Git2B">На сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__surface">
+          <div class="project__cover"><img class="project__image" src="assets/projects/euromast-1280.webp" srcset="assets/projects/euromast-640.webp 640w, assets/projects/euromast-1280.webp 1280w" sizes="(max-width: 599px) 76vw, 41vw" width="1920" height="1021" alt="" decoding="async" draggable="false"></div>
+          <div class="project__body"><h3>Euromast</h3><a href="https://euromast.su/" aria-label="Открыть сайт Euromast">На сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__surface">
+          <div class="project__cover"><img class="project__image" src="assets/projects/waterstop-1280.webp" srcset="assets/projects/waterstop-640.webp 640w, assets/projects/waterstop-1280.webp 1280w" sizes="(max-width: 599px) 76vw, 41vw" width="1892" height="1029" alt="" decoding="async" draggable="false"></div>
+          <div class="project__body"><h3>Waterstop</h3><a href="http://waterstop.su/" aria-label="Открыть сайт Waterstop">На сайт ↗</a></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project__surface">
+          <div class="project__cover"><img class="project__image" src="assets/projects/zhidkaja-rezina-1280.webp" srcset="assets/projects/zhidkaja-rezina-640.webp 640w, assets/projects/zhidkaja-rezina-1280.webp 1280w" sizes="(max-width: 599px) 76vw, 41vw" width="1889" height="1026" alt="" decoding="async" draggable="false"></div>
+          <div class="project__body"><h3>Жидкая резина</h3><a href="https://zhidkaja-rezina.ru/" aria-label="Открыть сайт «Жидкая резина»">На сайт ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Обсудим проект?</h2>
+      <div class="contact__details">
+        <p class="contact__intro">Расскажите о задаче, и я свяжусь с вами.</p>
+        <div class="contact__qr" aria-label="QR-коды для связи">
+          <a class="contact__qr-slot" href="https://t.me/dev_programm"><img src="assets/qr/telegram-qr.png" width="512" height="512" alt="Написать в Telegram"><span class="contact__qr-logo" aria-hidden="true"><img src="assets/icons/telegram-icon.svg" alt=""></span></a>
+        </div>
+      </div>
+      <form class="contact__form" action="mailto:mactransc0mpany@gmail.com" aria-label="Обратная связь" aria-describedby="contact-status">
+        <div class="contact__fields">
+          <div class="contact__field">
+            <label for="contact-name">Ваше имя</label>
+            <input id="contact-name" name="name" autocomplete="given-name" required>
+          </div>
+          <div class="contact__field">
+            <label for="contact-phone">Ваш номер телефона</label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+        </div>
+          <div class="contact__field">
+            <label for="contact-email">Ваша почта (необязательно)</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email">
+          </div>
+        <div class="contact__field">
+          <label for="contact-message">Ваше сообщение</label>
+          <textarea id="contact-message" name="message" rows="3" required></textarea>
+        </div>
+        <div class="contact__actions">
+          <button type="submit" class="button" disabled>Открыть письмо <span aria-hidden="true">↗</span></button>
+          <small id="contact-status">Откроется черновик письма. Отправьте его в почтовом приложении.</small>
+        </div>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

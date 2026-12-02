@@ -1,0 +1,66 @@
+.work { padding-top: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: -90px; }
+.work__heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.work__controls:not([hidden]) { display: flex; gap: .5rem; }
+.work__controls button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.work__controls button:enabled:hover { background: var(--accent); color: var(--paper); }
+.work__controls button:disabled { opacity: .4; cursor: default; }
+.work__controls button:focus-visible, .work__slider:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.work { container-type: inline-size; }
+.work__slider {
+  --slide-width: 39cqw;
+  display: flex;
+  margin-top: 1rem;
+  padding: 2rem calc((100% - var(--slide-width)) / 2) 2.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.work__slider .project {
+  position: relative;
+  flex: 0 0 var(--slide-width);
+  min-width: 0;
+  scroll-snap-align: center;
+}
+.work__slider .project__surface {
+  border-radius: .2rem;
+  transform: rotate(4deg) scale(.91);
+  transition: transform .24s ease;
+}
+.work__slider .project + .project { margin-inline-start: calc(-1 * clamp(.5rem, 1.5cqw, 2rem)); }
+.work__slider .project--tilt-left .project__surface { transform: rotate(-4deg) scale(.91); }
+.work__slider .project.project--current,
+.work__slider .project:focus-within { z-index: 1; }
+.work__slider .project--current .project__surface,
+.work__slider .project:focus-within .project__surface { transform: scale(1.05); }
+@media (max-width: 1023px) {
+  .work { scroll-margin-top: 0; }
+}
+@media (max-width: 599px) {
+  .work__heading { flex-wrap: wrap; } .work__controls { flex-shrink: 0; } .work__slider { --slide-width: 72cqw; padding-block: 1.5rem 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work__slider .project__surface { transition: none; }
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+  .work__slider { cursor: grab; user-select: none; }
+}
+.work__slider.work__slider--dragging { cursor: grabbing; scroll-snap-type: none; }
+.work__slider.work__slider--dragging a { cursor: grabbing; }
+
+.work__slider::-webkit-scrollbar { display: none; }
