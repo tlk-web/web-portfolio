@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оттиск — редактор афиши</title>
+  <meta name="description" content="Соберите афишу с геометрическим рисунком и сохраните её в PNG.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 64 50" fill="currentColor" aria-hidden="true"><path d="M1 21 24 1h39L41 21ZM1 35l12-10h30L54 16h9L41 35ZM1 49l12-10h30l11-9h9L41 49Z"/></svg>Оттиск</div>
+    <a href="../../index.html?project=ottisk#work">Портфолио</a>
+    <button id="save" type="button" disabled>Скачать PNG</button>
+  </header>
+  <main>
+    <div class="paper">
+      <canvas id="poster" width="1800" height="2325" aria-label="Предпросмотр афиши"></canvas>
+    </div>
+    <section class="controls" aria-labelledby="heading">
+      <h1 id="heading">Редактор афиши</h1>
+      <label>Название<input id="name" maxlength="24" type="text" value="Волна" autocomplete="off"></label>
+      <div class="info">
+        <label>Дата<input id="date" type="text" maxlength="12" value="21.06" autocomplete="off"></label>
+        <label>Город<input id="city" type="text" maxlength="24" value="Москва" autocomplete="off"></label>
+      </div>
+      <div class="group" role="group" aria-labelledby="figure">
+        <span id="figure">Фигура</span>
+        <div class="shapes">
+          <button type="button" aria-label="Волна" aria-pressed="true"><canvas width="308" height="240"></canvas></button>
+          <button type="button" aria-label="Квадраты" aria-pressed="false"><canvas width="308" height="240"></canvas></button>
+          <button type="button" aria-label="Лучи" aria-pressed="false"><canvas width="308" height="240"></canvas></button>
+        </div>
+      </div>
+      <label class="density">Плотность <output for="density">28</output>
+        <input id="density" type="range" min="6" max="33" value="28" aria-label="Плотность">
+      </label>
+      <div class="group" role="group" aria-labelledby="colors">
+        <span id="colors">Бумага</span>
+        <div class="swatches">
+          <button type="button" aria-label="Киноварь" aria-pressed="true" style="--paper:#ff3012"></button>
+          <button type="button" aria-label="Ультрамарин" aria-pressed="false" style="--paper:#1134fa"></button>
+          <button type="button" aria-label="Лайм" aria-pressed="false" style="--paper:#b9fa11"></button>
+          <button type="button" aria-label="Сирень" aria-pressed="false" style="--paper:#cda2fc"></button>
+          <button type="button" aria-label="Слоновая кость" aria-pressed="false" style="--paper:#fff3d4"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

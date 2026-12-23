@@ -59,6 +59,15 @@
   line-height: 1.1;
 }
 .project h3 { font-size: 4cqw; font-weight: 850; letter-spacing: -.042em; }
+.project__body small {
+  display: block;
+  margin-top: .13em;
+  font-size: clamp(11px, 2.08cqw, 21px);
+  font-weight: 520;
+  color: #604d3b;
+  letter-spacing: -.02em;
+}
+.project[data-project] .project__image { object-position: center; }
 .project a {
   font-size: 3.36cqw;
   font-weight: 520;

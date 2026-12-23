@@ -42,7 +42,8 @@
   slider.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight Home End');
   controls.hidden = projects.length < 2;
   section.classList.add('work--ready');
-  show(0);
+  const requested = new URLSearchParams(location.search).get('project');
+  show(Math.max(0, projects.findIndex(card => card.dataset.project === requested)));
 
   controls.addEventListener('click', event => {
     const button = event.target.closest('[data-step]');
