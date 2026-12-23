@@ -4,6 +4,10 @@
   --ink: #f4f0e9;
   --accent: #c3a17b;
   --line: #504841;
+  --cream: #f9efe0;
+  --page-edge: max(16px, 4.5vw);
+  --settle: cubic-bezier(.19,.74,.15,1);
+  --print: url("../assets/paper/print.webp");
   --header-height: calc(44px + 2 * clamp(1rem, 2.2vw, 2rem));
 }
 * { box-sizing: border-box; }

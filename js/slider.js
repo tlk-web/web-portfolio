@@ -1,140 +1,132 @@
 (() => {
-  const slider = document.querySelector('#project-slider');
-  const controls = document.querySelector('.work__controls');
+  const section = document.querySelector('#work');
+  const controls = section.querySelector('.work__controls');
+  const counter = section.querySelector('.work__count');
+  const status = section.querySelector('.work__announcement');
+  const slider = section.querySelector('#project-slider');
+  const projects = [...slider.querySelectorAll('.project')];
+  const exposure = section.querySelector('.exposure');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let drag = null;
+  let dragged = false;
 
+  if (!projects.length) return;
+  const number = value => String(value).padStart(2, '0');
 
-  const originals = Array.from(slider.children);
-  function duplicateSlides() {
-    return originals.map((slide) => {
-      const clone = slide.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelector('a').tabIndex = -1;
-      return clone;
+  function show(index) {
+    current = (index + projects.length) % projects.length;
+    const displacedFocus = slider.contains(document.activeElement) &&
+      !projects[current].contains(document.activeElement);
+    if (displacedFocus) slider.focus({ preventScroll: true });
+
+    projects.forEach((card, i) => {
+      const offset = (i - current + projects.length) % projects.length;
+      card.dataset.slot = offset === 0 ? 'active' : offset === 1 ? 'right' :
+        offset === projects.length - 1 ? 'left' : 'back';
+      // Adjacent photos are pointer shortcuts for the previous and next buttons.
+      if (card.dataset.slot === 'left' || card.dataset.slot === 'right') {
+        card.dataset.edge = card.dataset.slot;
+      }
+      card.setAttribute('aria-hidden', String(i !== current));
+      for (const element of card.querySelectorAll('.project__body, .exposure')) {
+        element.inert = i !== current;
+      }
     });
-  }
-  originals.forEach((slide, index) => {
-    if (index % 2 === 1) slide.classList.add('project--tilt-left');
-  });
-  slider.prepend(...duplicateSlides());
-  slider.append(...duplicateSlides());
-  const slides = Array.from(slider.children);
-  const first = originals[0];
-  const repeatedFirst = slides[originals.length * 2];
-  let mouseDrag = null;
-
-  let start, cycle, step;
-  function measureSlider() {
-    start = first.offsetLeft - slides[0].offsetLeft;
-    cycle = repeatedFirst.offsetLeft - first.offsetLeft;
-    step = cycle / originals.length;
+    counter.textContent = number(current + 1) + ' / ' + number(projects.length);
+    status.textContent = 'Проект ' + (current + 1) + ' из ' + projects.length +
+      '. ' + projects[current].querySelector('h3').textContent;
   }
 
-  function keepInLoop() {
-    const halfStep = step / 2;
-    if (!cycle) return;
-    let shift = 0;
-    if (slider.scrollLeft < start - halfStep) shift = cycle;
-    if (slider.scrollLeft >= start + cycle - halfStep) shift = -cycle;
-    if (!shift) return;
-    slider.scrollLeft += shift;
-    if (mouseDrag) mouseDrag.startScroll += shift;
-  }
+  slider.tabIndex = 0;
+  slider.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight Home End');
+  controls.hidden = projects.length < 2;
+  section.classList.add('work--ready');
+  show(0);
 
-  let currentProject = -1;
-  function updateControls() {
-    if (step <= 0) return;
-    const index = Math.max(0, Math.min(slides.length - 1, Math.round(slider.scrollLeft / step)));
-    const project = index % originals.length;
-    if (project === currentProject) return;
-    for (let copy = 0; copy < slides.length; copy += originals.length) {
-      if (currentProject >= 0) slides[copy + currentProject].classList.remove('project--current');
-      slides[copy + project].classList.add('project--current');
-    }
-    currentProject = project;
-  }
-
-  controls.hidden = false;
-  controls.addEventListener('click', (event) => {
+  controls.addEventListener('click', event => {
     const button = event.target.closest('[data-step]');
-    if (!button) return;
-    if (step <= 0) return;
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    slider.scrollBy({ left: Number(button.dataset.step) * step, behavior: reduceMotion ? 'instant' : 'smooth' });
+    if (button) show(current + Number(button.dataset.step));
   });
-
-  let suppressClick = false;
-
-  slider.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    suppressClick = false;
-    mouseDrag = { id: event.pointerId, startX: event.clientX, startScroll: slider.scrollLeft };
-  });
-
-  slider.addEventListener('pointermove', (event) => {
-    if (mouseDrag?.id !== event.pointerId || !(event.buttons & 1)) return;
-    const delta = event.clientX - mouseDrag.startX;
-    if (!suppressClick && Math.abs(delta) < 6) return;
-    if (!suppressClick) {
-      suppressClick = true;
-      slider.setPointerCapture(event.pointerId);
-      slider.classList.add('work__slider--dragging');
-    }
-    slider.scrollLeft = mouseDrag.startScroll - delta;
-  });
-
-  function endMouseDrag(event) {
-    if (mouseDrag?.id !== event.pointerId) return;
-    mouseDrag = null;
-    slider.classList.remove('work__slider--dragging');
-    scheduleLoopReset();
-  }
-
-  window.addEventListener('pointerup', endMouseDrag);
-  window.addEventListener('pointercancel', endMouseDrag);
-  slider.addEventListener('lostpointercapture', endMouseDrag);
-  slider.addEventListener('dragstart', (event) => event.preventDefault());
-  slider.addEventListener('click', (event) => {
-    if (!suppressClick || event.detail === 0) return;
-    suppressClick = false;
+  section.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.target.closest('.exposure')) return;
+    const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: projects.length - 1 };
+    if (!Object.hasOwn(target, event.key)) return;
     event.preventDefault();
-    event.stopPropagation();
-  }, true);
+    show(target[event.key]);
+  });
 
-  let scrollSettledTimer;
-  let animationFrame = 0;
-  const supportsScrollEnd = 'onscrollend' in slider;
-
-  function settleSlider() {
-    if (mouseDrag) return;
-    keepInLoop();
-    updateControls();
-  }
-
-  function scheduleLoopReset() {
-    if (supportsScrollEnd) {
-      requestAnimationFrame(settleSlider);
-      return;
-    }
-    clearTimeout(scrollSettledTimer);
-    scrollSettledTimer = setTimeout(settleSlider, 120);
-  }
-
-  slider.addEventListener('scrollend', settleSlider);
-  slider.addEventListener('scroll', () => {
-    if (!animationFrame) {
-      animationFrame = requestAnimationFrame(() => {
-        animationFrame = 0;
-        updateControls();
+  if (exposure) {
+    const modes = [...exposure.querySelectorAll('button')];
+    const pictures = exposure.parentElement.querySelectorAll('.project__image');
+    function changeMode(index) {
+      modes.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        pictures[i].setAttribute('aria-hidden', String(i !== index));
       });
     }
-    if (!supportsScrollEnd) scheduleLoopReset();
-  }, { passive: true });
+    modes.forEach((button, i) => button.addEventListener('click', () => changeMode(i)));
+    exposure.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const i = event.key === 'ArrowRight' ? 1 : 0;
+      changeMode(i);
+      modes[i].focus({ preventScroll: true });
+    });
+    exposure.hidden = false;
+  }
 
-  measureSlider();
-  new ResizeObserver(() => {
-    measureSlider();
-    settleSlider();
-  }).observe(slider);
-  slider.scrollLeft = start;
-  updateControls();
+  // Retain vertical scrolling on touch screens. Capture the pointer only
+  // once the gesture is deliberately horizontal, so taps still reach links.
+  slider.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    if (event.target.closest('button, a')) return;
+    const slot = event.target.closest('.project')?.dataset.slot;
+    const step = slot === 'left' ? -1 : slot === 'right' ? 1 : 0;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: slider.clientWidth, step };
+  });
+  slider.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!dragged) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      dragged = true;
+      slider.setPointerCapture(event.pointerId);
+      section.classList.add('work--dragging');
+    }
+    if (!reduce.matches) {
+      const fraction = Math.tanh(dx / drag.width * 4);
+      slider.style.setProperty('--drag', (fraction * drag.width * .14) + 'px');
+      slider.style.setProperty('--angle', (fraction * 5) + 'deg');
+    }
+  });
+  function release(event) {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    const { step } = drag;
+    const threshold = Math.min(60, drag.width * .1);
+    drag = null;
+    section.classList.remove('work--dragging');
+    slider.style.removeProperty('--drag');
+    slider.style.removeProperty('--angle');
+    if (event.type !== 'pointerup') return;
+    if (dragged && Math.abs(dx) >= threshold) {
+      show(current - Math.sign(dx));
+    } else if (step && !dragged && Math.max(Math.abs(dx), Math.abs(dy)) < 7) {
+      // Some touch browsers suppress the click immediately after a swipe.
+      show(current + step);
+    }
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  // Touch starts with implicit capture on the cover. The transfer to the
+  // slider also fires a bubbling lostpointercapture on that child.
+  slider.addEventListener('lostpointercapture', event => {
+    if (event.target === slider) release(event);
+  });
 })();

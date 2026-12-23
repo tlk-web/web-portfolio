@@ -14,7 +14,7 @@
   place-items: center;
   width: 54px;
   height: 54px;
-  border: 1px solid var(--line);
+  border: 1px solid #625949;
   border-radius: 50%;
   background: #101010;
 }
@@ -50,7 +50,8 @@
   .socials__item { transition: none; }
 }
 
-.socials__item img { width: 31px; height: 31px; }
+.socials__item img { width: 28px; height: 28px; }
+.socials__item:not(:hover, :focus-within) img { filter: grayscale(1) brightness(2.1) sepia(.22); }
 .socials__item--max img { width: 34px; height: 34px; }
 
 .socials__link {

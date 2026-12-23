@@ -1,24 +1,52 @@
-.button {
+/* Both main actions are printed on the same ripped sheet as the projects. */
+.hero .button, .contact__form .contact__send {
+  --incline: -1.7deg;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .65em;
-  min-height: 3.25rem;
-  margin-top: 1.75rem;
-  padding: .8rem clamp(1.25rem, 4vw, 2.5rem);
-  border-radius: 999px;
-  background: #cc9f7a;
-  color: #181715;
-  font-size: clamp(1rem, 3vw, 1.25rem);
-  font-family: inherit;
-  font-weight: 650;
+  width: fit-content;
+  min-height: clamp(52px, 4.3vw, 68px);
+  padding: .8em 1.65em;
+  font: 730 clamp(1.05rem, 1.42vw, 1.4rem)/1.18 Onest, sans-serif;
+  letter-spacing: -.035em;
+  color: #181410;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  white-space: nowrap;
   text-align: center;
-  line-height: 1.2;
   text-decoration: none;
+  transform: rotate(var(--incline));
+  transition: transform .36s var(--settle);
+  cursor: pointer;
 }
-.button span {
-  font-size: 1.3em;
-  line-height: 1;
+.hero .button::before, .contact__form .contact__send::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px -3px;
+  background: var(--print) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / .23));
 }
-.button:hover { background: #dfb592; }
-.button:focus-visible { outline-color: var(--ink); }
+.contact__form .contact__send {
+  --incline: -.7deg;
+  color: var(--cream);
+}
+.contact__form .contact__send::before {
+  filter: invert(1) grayscale(1) brightness(.83) drop-shadow(0 3px 2px rgb(60 43 29 / .18));
+}
+@media (hover: hover) {
+  .hero .button:hover, .contact__form .contact__send:hover { transform: translateY(-2px) rotate(.6deg); }
+}
+.hero .button:active, .contact__form .contact__send:active { transform: scale(.97); }
+.hero .button:focus-visible { outline-color: var(--cream); }
+.contact__form .contact__send:focus-visible { outline-color: var(--ink-on-paper); }
+@media (max-width: 700px) {
+  .hero .button, .contact__form .contact__send { padding-inline: 1.25em; font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .button, .contact__form .contact__send { transition: none; transform: none; }
+}

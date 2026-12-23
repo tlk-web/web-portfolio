@@ -77,5 +77,28 @@
 
   compactHeader.addEventListener('change', syncHeader);
   syncHeader();
+
+  // Follow the section at the centre of the available screen, including
+  // manual scrolling, swipes and direct links from the address bar.
+  const links = [...siteNav.querySelectorAll('a[href^="#"]')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  const header = menuToggle.closest('header');
+  let active;
+  function updateCurrent() {
+    const middle = (innerHeight + header.getBoundingClientRect().bottom) / 2;
+    let index = sections.findIndex(section => section.getBoundingClientRect().bottom > middle);
+    if (scrollY <= 1) index = 0;
+    else if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) index = sections.length - 1;
+    if (index < 0 || active === index) return;
+    active = index;
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateCurrent, { passive: true });
+  window.addEventListener('resize', updateCurrent);
+  window.addEventListener('pageshow', updateCurrent);
+  updateCurrent();
   menuToggle.closest('header').classList.add('header--interactive');
 })();
