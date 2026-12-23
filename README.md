@@ -11,3 +11,5 @@
 ```text
 https://tlk-web.github.io/web-portfolio/
 ```
+
+Фотографию озера Эмералд для проекта «Тише» снял [Andrew Svk](https://unsplash.com/photos/a-cabin-is-lit-up-at-night-by-a-lake-bHmCOJt5Sz0). Снимок используется по [лицензии Unsplash](https://unsplash.com/license).
