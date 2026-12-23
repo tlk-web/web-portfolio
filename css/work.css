@@ -87,7 +87,16 @@
   font-size: clamp(1rem, 1.55cqw, 1.5rem);
   letter-spacing: -.03em;
 }
+.work__picker { position:relative; display:grid; min-height:44px; place-items:center; }
+.work__picker select {
+  position:absolute; inset:0; width:100%; height:100%; opacity:0;
+  cursor:pointer; font:500 16px Onest, sans-serif;
+}
+.work__picker:focus-within { outline:2px solid currentColor; outline-offset:3px; }
+.work__picker:hover .work__count { color:var(--vanilla); }
 .work__count {
+  text-decoration:underline dotted #9c8b79;
+  text-underline-offset:.36em;
   color: #cabbab;
   font-size: .82em;
   font-weight: 450;

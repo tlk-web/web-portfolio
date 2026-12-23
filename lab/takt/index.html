@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Такт — драм-машина</title>
+  <meta name="description" content="Придумайте ритм из четырёх инструментов, настройте темп и сохраните такт в WAV.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="kit.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Такт</h1>
+    <a href="../../index.html?project=takt#work">Портфолио</a>
+  </header>
+  <main>
+    <div class="transport">
+      <button id="play" aria-pressed="false">
+        <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M1 1 31 18 1 35Z"/><path d="M2 2h10v32H2zm18 0h10v32H20z"/></svg>
+        <span>Играть</span>
+      </button>
+      <div class="tempo">
+        <button id="slower" aria-label="Замедлить на 1 BPM">−</button>
+        <input id="bpm" type="number" value="112" aria-label="Темп" inputmode="numeric" min="60" max="200" step="1">
+        <label for="bpm" lang="en">BPM</label>
+        <button id="faster" aria-label="Ускорить на 1 BPM">+</button>
+      </div>
+      <button id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 15v6h18v-6M12 2v13m-6-6 6 6 6-6"/></svg>Скачать WAV</button>
+    </div>
+    <section id="matrix" aria-label="Сетка ритма"></section>
+    <div class="bank">
+      <div id="presets" role="group" aria-label="Жанр">
+        <button aria-pressed="true" data-pattern="house">Хаус</button>
+        <button aria-pressed="false" data-pattern="breaks">Брейкс</button>
+        <button aria-pressed="false" data-pattern="hiphop">Хип-хоп</button>
+      </div>
+      <div><button id="random">Случайно</button><button id="clear">Очистить</button></div>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

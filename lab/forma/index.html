@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f5ef">
+  <title>Форма — коллекция керамики</title>
+  <meta name="description" content="Демонстрационная витрина керамики. Выберите изделия и скачайте список с ценами.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../panel.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">Форма</div>
+    <nav aria-label="Коллекция">
+      <button aria-pressed="true">Вазы</button>
+      <button aria-pressed="false">Стаканы</button>
+      <button aria-pressed="false">Пиалы</button>
+      <button aria-pressed="false">Салатник</button>
+    </nav>
+    <a href="../../index.html?project=forma#work">Портфолио</a>
+    <button id="view-list" aria-haspopup="dialog">
+      <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M4 10h24l2 23H2L4 10Zm6 1V9C10 0 22 0 22 9v2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Корзина (<span id="count">0</span>)</span>
+    </button>
+  </header>
+  <main>
+    <div class="photo">
+      <img src="vases.webp" alt="Три матовые белые вазы с узким горлышком">
+      <img src="cups.webp" alt="Два невысоких керамических стакана в крапинку" hidden>
+      <img src="bowls.webp" alt="Две светлые пиалы, вложенные друг в друга" hidden>
+      <img src="bowl.webp" alt="Широкая белая чаша с тонкими горизонтальными бороздками" hidden>
+    </div>
+    <section>
+      <div class="name" aria-live="polite">
+        <h1>Вазы «Лён»</h1>
+        <div id="price"></div>
+      </div>
+      <p id="description"></p>
+      <dl>
+        <div><dt>Материал</dt><dd>Каменная керамика</dd></div>
+        <div><dt id="unit"></dt><dd id="size"></dd></div>
+      </dl>
+      <div class="buy">
+        <div class="amount">
+          <button id="less" aria-label="Уменьшить количество">−</button>
+          <output id="quantity">1</output>
+          <button id="more" aria-label="Увеличить количество">+</button>
+        </div>
+        <button id="add">В корзину</button>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="panel-title">
+    <div class="panel-head">
+      <h2 id="panel-title">Корзина</h2>
+      <button aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M3 21 21 3"/></svg></button>
+    </div>
+    <p class="panel-empty">В корзине пока пусто. Выберите изделие из коллекции.</p>
+    <div class="items"></div>
+    <div id="total" hidden><span>Итого</span><span id="sum"></span></div>
+    <p class="demo">Это демонстрационный магазин. Список можно сохранить без оформления заказа и оплаты.</p>
+    <div class="panel-actions">
+      <button id="save-list">Скачать список</button>
+      <button id="continue">Продолжить выбор</button>
+    </div>
+    <p id="warning" hidden>После закрытия вкладки список может не сохраниться.</p>
+  </dialog>
+</body>
+</html>

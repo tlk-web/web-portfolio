@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>По плану — список дел</title>
+  <meta name="description" content="Составьте свой список дел, меняйте задачи и отмечайте выполненные. Список хранится в вашем браузере.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 64 58"><path d="M8 28 23 48 56 8" stroke="currentColor" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>по плану</div>
+    <a href="../../index.html?project=todo#work">Портфолио</a>
+  </header>
+  <main>
+    <aside aria-label="Сегодня">
+      <time id="today"><span id="day"></span><span class="date"><b id="month"></b><span id="weekday"></span></span></time>
+      <div class="progress">
+        <div class="track"><div id="fill"></div></div>
+        <div class="summary">
+          <span id="count" aria-live="polite"></span>
+          <button type="button" id="clear" hidden>Убрать примеры</button>
+        </div>
+      </div>
+    </aside>
+    <section aria-labelledby="heading">
+      <h1 id="heading">Мои дела</h1>
+      <form id="create">
+        <input id="new" type="text" aria-label="Новая задача" placeholder="Новая задача" autocomplete="off" maxlength="240" required>
+        <button aria-label="Добавить задачу" type="submit"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4v28M4 18h28"/></svg></button>
+      </form>
+      <div class="filters" role="group" aria-label="Показать задачи">
+        <button aria-pressed="true" data-filter="all">Все</button>
+        <button aria-pressed="false" data-filter="open">В работе</button>
+        <button aria-pressed="false" data-filter="done">Готово</button>
+      </div>
+      <ul id="tasks"></ul>
+      <p class="empty" hidden></p>
+      <div class="notice" role="status"><span></span> <button id="undo" hidden>Отменить</button></div>
+      <p id="storage" role="alert" hidden>Браузер запретил сохранение. Задачи доступны до закрытия страницы.</p>
+    </section>
+  </main>
+  <template id="row">
+    <li>
+      <label><input type="checkbox"><span></span></label>
+      <button class="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 4.5-1 13-13a2 2 0 0 0 0-3l-.5-.5a2 2 0 0 0-3 0l-13 13L3 21ZM15 5.5 18.5 9"/></svg></button>
+      <button class="remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </li>
+  </template>
+</body>
+</html>

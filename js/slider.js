@@ -2,6 +2,7 @@
   const section = document.querySelector('#work');
   const controls = section.querySelector('.work__controls');
   const counter = section.querySelector('.work__count');
+  const picker = controls.querySelector('select');
   const status = section.querySelector('.work__announcement');
   const slider = section.querySelector('#project-slider');
   const projects = [...slider.querySelectorAll('.project')];
@@ -13,6 +14,10 @@
 
   if (!projects.length) return;
   const number = value => String(value).padStart(2, '0');
+  projects.forEach((card, i) => {
+    picker.add(new Option(number(i + 1) + '  ' + card.querySelector('h3').textContent, i));
+  });
+  picker.addEventListener('change', () => show(picker.selectedIndex));
 
   function show(index) {
     current = (index + projects.length) % projects.length;
@@ -34,6 +39,7 @@
       }
     });
     counter.textContent = number(current + 1) + ' / ' + number(projects.length);
+    picker.selectedIndex = current;
     status.textContent = 'Проект ' + (current + 1) + ' из ' + projects.length +
       '. ' + projects[current].querySelector('h3').textContent;
   }
@@ -51,7 +57,7 @@
   });
   section.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
-    if (event.target.closest('.exposure')) return;
+    if (event.target.closest('.exposure, select')) return;
     const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: projects.length - 1 };
     if (!Object.hasOwn(target, event.key)) return;
     event.preventDefault();
